@@ -1,39 +1,61 @@
-// Atmospheric artwork: the pipe-and-cap shadow, Thalassery headgear halo,
+// Atmospheric artwork: the Popeye-style sailor shadow, Thalassery headgear halo,
 // Bengaluru runway / flight motifs and the Dubai skyline. All decorative (aria-hidden).
 
-export function PipeShadow({ className = '' }) {
+// Sailor silhouette (cap, pipe, forearm) that sits behind the cut-out portrait.
+// The figure is defined once and layered: soft glow, rim light, then the fill.
+export function PopeyeShadow({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 600 700" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
       <defs>
-        <linearGradient id="shadowFill" x1="0" y1="0" x2="1" y2="1">
+        <radialGradient id="pFill" cx="0.42" cy="0.38" r="0.75">
           <stop offset="0" stopColor="#541523" stopOpacity="0.95" />
-          <stop offset="0.6" stopColor="#3a0e18" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#140709" stopOpacity="0.4" />
+          <stop offset="0.55" stopColor="#3a0e18" stopOpacity="0.92" />
+          <stop offset="1" stopColor="#160709" stopOpacity="0.6" />
+        </radialGradient>
+        <linearGradient id="pRim" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#F0EBE9" stopOpacity="0.9" />
+          <stop offset="0.25" stopColor="#963C4D" stopOpacity="1" />
+          <stop offset="0.7" stopColor="#762536" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#541523" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="shadowFade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.55" stopColor="#fff" />
+        <linearGradient id="pFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.6" stopColor="#fff" />
           <stop offset="1" stopColor="#000" />
         </linearGradient>
-        <mask id="shadowMask"><rect width="600" height="700" fill="url(#shadowFade)" /></mask>
+        <mask id="pMask"><rect width="600" height="700" fill="url(#pFade)" /></mask>
+        <filter id="pGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
+        <filter id="pSoft"><feGaussianBlur stdDeviation="1.2" /></filter>
+        <g id="pFig">
+          {/* head, shoulders and jutting chin */}
+          <path d={`M110 700 C104 640 100 590 108 550 C118 506 150 484 200 472 C226 466 248 458 262 446
+      C246 428 230 404 222 378 C212 344 210 306 216 276 C222 248 236 228 254 214
+      L364 214 C372 228 376 244 376 258 C390 256 404 260 412 270 C420 282 416 296 404 300
+      C396 302 388 300 382 296 C382 304 380 312 378 318 C396 320 420 326 436 338
+      C454 352 460 374 454 394 C446 418 420 430 390 430 C370 430 354 426 342 420
+      C340 432 340 444 344 456 C364 462 384 466 404 472 C450 484 484 512 494 552
+      C502 590 500 640 496 700 Z`} />
+          {/* sailor cap: crown + rolled brim */}
+          <path d="M246 218 C244 192 262 172 296 168 C326 165 350 176 358 198 C360 206 360 212 358 218 Z" />
+          <path d="M226 226 C220 214 226 204 240 202 C250 210 270 214 300 214 C330 214 352 208 366 200 C380 202 386 212 380 222 C374 230 360 232 346 230 C318 228 282 228 254 232 C240 234 230 232 226 226 Z" />
+          {/* pipe */}
+          <path d="M380 322 L456 292 C460 291 463 294 462 298 L460 306 L386 336 Z" />
+          <path d="M444 300 C440 272 442 248 448 230 L492 230 C498 248 500 272 496 298 C490 314 450 316 444 300 Z" />
+          <rect x="440" y="220" width="62" height="14" rx="6" />
+          {/* forearm */}
+          <path d={`M512 474 C540 492 566 520 574 560 C582 600 566 636 532 650 C504 660 476 650 466 626
+      C456 600 470 570 486 548 C498 530 504 506 500 486 Z`} />
+          <path d="M492 488 C478 476 476 452 488 436 C500 420 524 418 538 430 C552 442 552 464 540 478 C528 490 506 496 492 488 Z" />
+        </g>
       </defs>
-      <g fill="url(#shadowFill)" mask="url(#shadowMask)">
-        <path d="M150 700 C140 620 118 560 112 500 C100 410 112 330 150 270 C180 222 230 200 290 200 C340 200 372 216 388 246
-          C398 266 400 284 402 300 C420 298 446 304 452 322 C458 342 440 356 414 356
-          C410 364 404 370 398 374 C410 378 420 384 426 392
-          C452 404 476 426 480 456 C486 500 456 532 408 540 C376 546 346 540 326 530
-          C318 560 316 620 322 700 Z" />
-        {/* sailor cap: shallow crown + rolled brim, tilted */}
-        <path d="M214 204 C222 180 252 168 292 166 C330 164 356 174 366 192 C330 186 256 190 214 204 Z" />
-        <path d="M196 220 C192 210 198 204 212 202 C262 192 322 186 368 190 C384 192 390 200 386 208 C382 214 374 216 366 214 C318 208 262 212 216 222 C206 224 198 225 196 220 Z" />
-        <path d="M284 166 C286 156 298 154 302 164 Z" />
-        {/* pipe */}
-        <path d="M404 372 L500 330 L506 342 L410 386 Z" />
-        <path d="M488 336 C486 300 488 268 494 248 L540 248 C546 268 548 300 546 330 C540 346 494 350 488 336 Z" />
-        <rect x="486" y="238" width="62" height="14" rx="5" />
+      <g className="shadow-body" mask="url(#pMask)">
+        <use href="#pFig" fill="#963C4D" opacity="0.35" filter="url(#pGlow)" />
+        <use href="#pFig" fill="none" stroke="url(#pRim)" strokeWidth="5" strokeLinejoin="round" filter="url(#pSoft)" />
+        <use href="#pFig" fill="url(#pFill)" />
+        <path d="M338 262 C348 258 360 258 368 262" fill="none" stroke="#090809" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
       </g>
-      <g className="smoke" fill="none" stroke="#762536" strokeLinecap="round" strokeWidth="4">
-        <path className="smoke-1" d="M516 228 C496 196 540 176 520 140 C504 112 534 92 524 62" />
-        <path className="smoke-2" d="M530 226 C556 194 520 170 546 132 C566 104 540 84 552 50" />
+      <g className="smoke" fill="none" stroke="#963C4D" strokeLinecap="round" strokeWidth="3" opacity="0.6">
+        <path className="smoke-1" d="M466 214 C446 182 490 162 470 126 C454 98 484 78 474 48" />
+        <path className="smoke-2" d="M478 212 C504 180 468 156 494 118 C514 90 488 70 500 36" />
       </g>
     </svg>
   )

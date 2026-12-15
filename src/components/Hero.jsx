@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
-import { PipeShadow, TheyyamHalo, Runway, Skyline, Aircraft } from './Art'
+import { ArrowUpRight, Download } from 'lucide-react'
+import { PopeyeShadow, TheyyamHalo, Runway, Skyline, Aircraft, GlyphCrown, GlyphTower } from './Art'
+import { RESUME_URL } from '../data.jsx'
 import Socials from './Socials'
 import Magnetic from './Magnetic'
 
@@ -32,8 +33,6 @@ export default function Hero({ start, reduced, onResume }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
 
   // pointer parallax layers (desktop) + scroll parallax (all)
-  const shadowX = useTransform(sx, (v) => v * -26)
-  const shadowY = useTransform(sy, (v) => v * -14)
   const haloX = useTransform(sx, (v) => v * -12)
   const portraitX = useTransform(sx, (v) => v * 10)
   const nameX = useTransform(sx, (v) => v * 18)
@@ -41,7 +40,6 @@ export default function Hero({ start, reduced, onResume }) {
   const lightY = useTransform(sy, (v) => `${38 + v * 8}%`)
   const scrollPortrait = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '12%'])
   const scrollName = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '-30%'])
-  const scrollShadow = useTransform(scrollYProgress, [0, 1], ['0%', reduced ? '0%' : '20%'])
   const fade = useTransform(scrollYProgress, [0, 0.85], [1, reduced ? 1 : 0.25])
 
   useEffect(() => {
@@ -56,7 +54,6 @@ export default function Hero({ start, reduced, onResume }) {
     return () => window.removeEventListener('pointermove', move)
   }, [reduced, mx, my])
 
-  const go = start ? 'show' : 'hide'
   const d = (s) => (reduced ? 0 : s)
 
   return (
@@ -79,16 +76,6 @@ export default function Hero({ start, reduced, onResume }) {
         </motion.div>
       </motion.div>
 
-      {/* Pipe-and-cap shadow emerging from darkness */}
-      <motion.div className="hero-shadow" style={{ x: shadowX, y: scrollShadow }} aria-hidden="true">
-        <motion.div style={{ y: shadowY }}
-          initial={{ opacity: 0, filter: 'blur(24px)', scale: 1.06 }}
-          animate={start ? { opacity: 1, filter: 'blur(1.5px)', scale: 1 } : {}}
-          transition={{ delay: d(0.9), duration: 2.6, ease: [0.16, 1, 0.3, 1] }}>
-          <PipeShadow className="shadow-svg" />
-        </motion.div>
-      </motion.div>
-
       {/* Name, back layer */}
       <motion.h1 id="hero-name" className="hero-name" style={{ x: nameX, y: scrollName }}>
         <span className="sr-only">Prajay Prakash</span>
@@ -106,6 +93,12 @@ export default function Hero({ start, reduced, onResume }) {
             <source srcSet="/portrait-720.webp 720w, /portrait.webp 1087w" sizes="(max-width: 760px) 100vw, 46vw" type="image/webp" />
             <img src="/portrait.jpg" alt="Portrait of Prajay Prakash" width="1087" height="1447" fetchpriority="high" decoding="async" />
           </picture>
+          {/* Sailor shadow sits between the photo and its cut-out, so it reads as cast behind him */}
+          <div className="portrait-shadow" aria-hidden="true"><PopeyeShadow className="shadow-svg" /></div>
+          <picture className="portrait-cut" aria-hidden="true">
+            <source srcSet="/portrait-cut-720.webp 720w, /portrait-cut.webp 1087w" sizes="(max-width: 760px) 100vw, 46vw" type="image/webp" />
+            <img src="/portrait-cut.webp" alt="" width="1087" height="1447" decoding="async" />
+          </picture>
           <span className="rim rim-l" aria-hidden="true" />
           <span className="rim rim-r" aria-hidden="true" />
         </motion.div>
@@ -121,26 +114,58 @@ export default function Hero({ start, reduced, onResume }) {
       <div className="hero-copy">
         <motion.p className="hero-title" initial={{ opacity: 0, y: 20 }} animate={start ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: d(1.1), duration: 0.9, ease }}>
-          <span className="rule" />Operation Executive
+          <span className="rule" />
+          <span className="ht-main">Operation Executive</span>
+          <span className="ht-sep">|</span>
+          <span className="ht-sub">Logistics &amp; Supply Chain</span>
         </motion.p>
-        <motion.p className="hero-route" initial={{ opacity: 0 }} animate={start ? { opacity: 1 } : {}}
+        {/* Thalassery → Bengaluru → Dubai */}
+        <motion.div className="hero-route" aria-hidden="true" initial={{ opacity: 0 }} animate={start ? { opacity: 1 } : {}}
           transition={{ delay: d(1.3), duration: 1 }}>
-          <span>Thalassery</span>
+          <span className="place-icon pi-1"><GlyphCrown /></span>
           <span className="route-line"><Aircraft className="route-plane" /></span>
-          <span>Bengaluru</span>
+          <span className="place-icon pi-2"><Aircraft /></span>
           <span className="route-line"><Aircraft className="route-plane p2" /></span>
-          <span>Dubai</span>
-        </motion.p>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={start ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: d(1.45), duration: 0.8, ease }}>
-          <Magnetic>
-            <button className="cta" onClick={onResume} data-cursor="cta">
-              <span className="cta-fill" aria-hidden="true" />
-              <span className="cta-text">View my resume</span>
-              <ArrowUpRight size={18} strokeWidth={1.6} className="cta-icon" />
-            </button>
-          </Magnetic>
+          <span className="place-icon pi-3"><GlyphTower /></span>
         </motion.div>
+        <div className="hero-actions">
+          <motion.div className="ha-item ha-1"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, x: -90, scale: 0.78, filter: 'blur(12px)' }}
+            animate={start ? { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' } : {}}
+            transition={{ delay: d(1.45), duration: 1.15, ease: [0.16, 1, 0.3, 1] }}>
+            <Magnetic>
+              <motion.button className="cta cta-primary" onClick={onResume} data-cursor="cta"
+                whileHover={reduced ? undefined : { scale: 1.04 }} whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 22 }}>
+                <span className="cta-border" aria-hidden="true" />
+                <span className="cta-fill" aria-hidden="true" />
+                <span className="cta-sheen" aria-hidden="true" />
+                <span className="cta-text">View my resume</span>
+                <span className="cta-icon-wrap" aria-hidden="true">
+                  <ArrowUpRight size={20} strokeWidth={1.7} className="cta-icon" />
+                </span>
+              </motion.button>
+            </Magnetic>
+          </motion.div>
+          <motion.div className="ha-item ha-2"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, x: 90, scale: 0.78, filter: 'blur(12px)' }}
+            animate={start ? { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' } : {}}
+            transition={{ delay: d(1.62), duration: 1.15, ease: [0.16, 1, 0.3, 1] }}>
+            <Magnetic>
+              <motion.a className="cta cta-secondary" href={RESUME_URL} download="Prajay_Prakash_Resume.pdf" data-cursor="cta"
+                whileHover={reduced ? undefined : { scale: 1.04 }} whileTap={{ scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 22 }}>
+                <span className="cta-border" aria-hidden="true" />
+                <span className="cta-fill" aria-hidden="true" />
+                <span className="cta-sheen" aria-hidden="true" />
+                <span className="cta-text">Download resume</span>
+                <span className="cta-icon-wrap" aria-hidden="true">
+                  <Download size={20} strokeWidth={1.7} className="cta-icon" />
+                </span>
+              </motion.a>
+            </Magnetic>
+          </motion.div>
+        </div>
       </div>
 
       {start && (

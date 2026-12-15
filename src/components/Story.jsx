@@ -27,9 +27,9 @@ export default function Story() {
             <Aircraft />
           </motion.div>
         )}
-        <span className="route-mark m1"><GlyphCrown /><em>11.75° N</em></span>
-        <span className="route-mark m2"><Aircraft /><em>13.20° N</em></span>
-        <span className="route-mark m3"><GlyphTower /><em>25.20° N</em></span>
+        <span className="route-mark m1"><GlyphCrown /></span>
+        <span className="route-mark m2"><Aircraft /></span>
+        <span className="route-mark m3"><GlyphTower /></span>
       </div>
 
       <div className="story-grid">

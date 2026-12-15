@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { Aircraft, GlyphCrown, GlyphTower } from './Art'
 
 const NAME = 'PRAJAY PRAKASH'
 
@@ -22,8 +23,9 @@ export default function Loader({ reduced }) {
       </div>
       <div className="loader-bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
         transition={{ duration: reduced ? 0.3 : 1.25, ease: [0.65, 0, 0.35, 1] }} /></div>
-      <motion.p className="loader-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-        Thalassery&nbsp;&nbsp;·&nbsp;&nbsp;Bengaluru&nbsp;&nbsp;·&nbsp;&nbsp;Dubai
+      {/* Thalassery · Bengaluru · Dubai, told with glyphs */}
+      <motion.p className="loader-meta" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+        <GlyphCrown /><i /><Aircraft /><i /><GlyphTower />
       </motion.p>
     </motion.div>
   )
